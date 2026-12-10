@@ -158,7 +158,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .print-continued-logo { position: absolute; top: 10mm; right: 14mm; width: 17mm; height: 19mm; object-fit: contain; }
 .print-page-continued .print-body { top: 32mm; }
 
-/* Round-off line above the final total (editor and PDF). */
+/* Round-off line above the final total: editor only, never printed. */
 .totals { flex-direction: column; align-items: flex-end; gap: 4px; }
 .roundoff-row { color: #596779; font-size: 12px; }
-.print-roundoff { text-align: right; font-size: 9.5pt; color: #596779; margin-bottom: 2mm; }

@@ -423,7 +423,7 @@ test('oversized single item and long terms paginate without losing content or ov
     await page.locator('#terms').fill(Array(100).fill('TEST extended terms line confirms complete page pagination and customer obligations.').join('\n') + '\nOVERFLOW_TERMS_END');
     const text = await preparePrint(page);
     for (const marker of ['OVERFLOW_DESCRIPTION_END', 'OVERFLOW_TERMS_END']) assert.ok(text.includes(marker));
-    assert.match(text, /Round off : -0\.25/);
+    assert.doesNotMatch(text, /Round off/);
     assert.match(text, /Total Rs\. 10\.00/);
     assert.match(text, /Rupees Ten Only\./);
     assert.ok((await assertPageGeometry(page)).length > 1);

@@ -270,7 +270,7 @@ function syncPrintContent() {
       contractor: value("contractor"), client: value("client"), attention: value("attention"),
       scope: value("scope"), highlights: value("highlights"),
       office: value("office"), contact: value("contact"), terms: value("terms"),
-      total: $("net").textContent, roundOff: $("roundoff").textContent, words: $("words").textContent, draft,
+      total: $("net").textContent, words: $("words").textContent, draft,
       items: [...$("items").rows].map((row) => ({
         description: row.querySelector(".desc").value.trim(),
         unit: row.querySelector(".unit").value.trim(),

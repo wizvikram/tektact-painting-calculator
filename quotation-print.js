@@ -210,7 +210,6 @@
       application();
       specifications();
       const summary = element("section", "print-summary");
-      if (data.roundOff) summary.append(element("div", "print-roundoff", `Round off : ${data.roundOff}`));
       summary.append(element("div", "print-total", `Total Rs. ${data.total}`));
       const words = element("div", "print-words");
       words.append(element("b", "", "Amount in words"), element("div", "", data.words));

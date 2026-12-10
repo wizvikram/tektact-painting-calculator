@@ -141,7 +141,14 @@
       if (!Number.isSafeInteger(totalPaise) || totalPaise > MAX_PAISE) throw new RangeError("Quotation total is too large.");
       return { quantity, rate, amount: paise / 100, paise };
     });
-    return { items: calculatedItems, total: totalPaise / 100, totalPaise, words: wordsFromPaise(totalPaise) };
+    // Final amount rounded to the nearest rupee (50 paise and above rounds up).
+    const payablePaise = Math.round(totalPaise / 100) * 100;
+    const roundOffPaise = payablePaise - totalPaise;
+    return {
+      items: calculatedItems, total: totalPaise / 100, totalPaise, words: wordsFromPaise(totalPaise),
+      payable: payablePaise / 100, payablePaise, payableWords: wordsFromPaise(payablePaise),
+      roundOff: roundOffPaise / 100, roundOffPaise
+    };
   }
 
   return { measurement, calculateQuote, amountInWords, roundMoney, MAX_AMOUNT, MAX_QUANTITY, MAX_RATE };

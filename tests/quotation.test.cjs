@@ -151,7 +151,8 @@ test('all service measurement modes calculate editable net quantities and correc
     }
     await page.locator('.qty').first().fill('201');
     await page.locator('.rate').first().fill('10.5');
-    assert.equal(await page.locator('#net').innerText(), '2,110.50');
+    assert.equal(await page.locator('#net').innerText(), '2,111.00');
+    assert.equal(await page.locator('#roundoff').innerText(), '+0.50');
   } finally { await page.close(); }
 });
 
@@ -215,13 +216,15 @@ test('multiple items round per line to paise, edit, remove and update Indian amo
     await setItem(page, 0, { description: 'TEST first item', quantity: 1, rate: 1.005 });
     await page.locator('#add').click();
     await setItem(page, 1, { description: 'TEST second item', quantity: 3, rate: 0.335 });
-    assert.equal(await page.locator('#net').innerText(), '2.02');
-    assert.equal(await page.locator('#words').innerText(), 'Rupees Two and Two Paise Only.');
+    assert.equal(await page.locator('#net').innerText(), '2.00');
+    assert.equal(await page.locator('#roundoff').innerText(), '-0.02');
+    assert.equal(await page.locator('#words').innerText(), 'Rupees Two Only.');
     await page.locator('.rate').nth(1).fill('100000');
-    assert.equal(await page.locator('#net').innerText(), '3,00,001.01');
-    assert.equal(await page.locator('#words').innerText(), 'Rupees Three Lakh One and One Paise Only.');
+    assert.equal(await page.locator('#net').innerText(), '3,00,001.00');
+    assert.equal(await page.locator('#words').innerText(), 'Rupees Three Lakh One Only.');
     await page.locator('.line-item-remove').first().click();
     assert.equal(await page.locator('#net').innerText(), '3,00,000.00');
+    assert.equal(await page.locator('#roundoffRow').isHidden(), true);
     assert.equal(await page.locator('.serial').first().innerText(), '1');
     assert.equal(await page.locator('#targetRow option').count(), 1);
     await page.locator('.line-item-remove').first().click();
@@ -278,7 +281,8 @@ test('calculator transfers the exact final customer total only; invalid estimate
     assert.equal(await page.locator('#net').innerText(), '35,875.00');
     assert.match(await page.locator('.desc').first().inputValue(), /1,200 sq ft/);
     await page.goto(baseURL + '/quotation.html?area=0.03&quote=100.01');
-    assert.equal(await page.locator('#net').innerText(), '100.01');
+    assert.equal(await page.locator('#net').innerText(), '100.00');
+    assert.equal(await page.locator('#roundoff').innerText(), '-0.01');
     await page.goto(baseURL + '/quotation.html?area=-1&quote=200');
     assert.match(await page.locator('#transferNotice').innerText(), /invalid/);
     assert.equal(await page.locator('.qty').first().inputValue(), '');
@@ -419,7 +423,9 @@ test('oversized single item and long terms paginate without losing content or ov
     await page.locator('#terms').fill(Array(100).fill('TEST extended terms line confirms complete page pagination and customer obligations.').join('\n') + '\nOVERFLOW_TERMS_END');
     const text = await preparePrint(page);
     for (const marker of ['OVERFLOW_DESCRIPTION_END', 'OVERFLOW_TERMS_END']) assert.ok(text.includes(marker));
-    assert.match(text, /Rupees Ten and Twenty Five Paise Only\./);
+    assert.match(text, /Round off : -0\.25/);
+    assert.match(text, /Total Rs\. 10\.00/);
+    assert.match(text, /Rupees Ten Only\./);
     assert.ok((await assertPageGeometry(page)).length > 1);
     const pdf = await page.pdf({ format: 'A4', preferCSSPageSize: true, printBackground: true });
     fs.writeFileSync(path.join(artifacts, 'quotation-overflow.pdf'), pdf);

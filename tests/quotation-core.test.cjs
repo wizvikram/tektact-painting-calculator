@@ -130,3 +130,14 @@ test("browser module exposes the same API without a package loader", () => {
   assert.equal(typeof context.TektactQuotation.measurement, "function");
   assert.equal(context.TektactQuotation.calculateQuote([{ quantity: 20, rate: 85 }]).total, 1700);
 });
+
+test("final amount rounds to the nearest rupee with a signed round-off", () => {
+  const core = require("../quotation-core.js");
+  const up = core.calculateQuote([{ quantity: 1, rate: "100.50" }]);
+  assert.equal(up.payable, 101); assert.equal(up.roundOff, 0.5); assert.equal(up.payableWords, "Rupees One Hundred One Only.");
+  const down = core.calculateQuote([{ quantity: 1, rate: "100.49" }]);
+  assert.equal(down.payable, 100); assert.equal(down.roundOff, -0.49);
+  const exact = core.calculateQuote([{ quantity: 2, rate: 50 }]);
+  assert.equal(exact.payable, 100); assert.equal(exact.roundOffPaise, 0);
+  assert.equal(up.total, 100.5, "line-item sum is unchanged");
+});

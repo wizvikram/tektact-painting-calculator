@@ -39,6 +39,14 @@
       body = element("div", "print-body");
       const bottom = footer(data);
       page.append(body, bottom);
+      // Pages after the first carry a smaller logo so every page looks official.
+      if (pages.length) {
+        page.classList.add("print-page-continued");
+        const mark = element("img", "print-continued-logo");
+        mark.src = "logo-icon.png";
+        mark.alt = "TEKTACT logo";
+        page.append(mark);
+      }
       output.append(page);
       pages.push(page);
       footerHeight = bottom.getBoundingClientRect().height;

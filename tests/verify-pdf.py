@@ -37,7 +37,7 @@ EXPECTED = {
 # The extreme-content fixture is optional for local runs of the original suite.
 # If it is generated, it receives the same actual-PDF checks as the main fixtures.
 OVERFLOW = (
-    "10.25", "Rupees Ten and Twenty Five Paise Only.",
+    "10.00", "Rupees Ten Only.",
     ["OVERFLOW_DESCRIPTION_END", "OVERFLOW_TERMS_END"],
 )
 REPEATED_FOOTER_MARKERS = {"OFFICE_END_MARKER", "CONTACT_END_MARKER"}

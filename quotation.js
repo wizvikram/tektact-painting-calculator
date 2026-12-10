@@ -86,11 +86,15 @@ function recalc() {
   try {
     if (!valid) throw new Error("Complete the highlighted quantities and rates.");
     const result = core.calculateQuote(readItems());
-    $("net").textContent = money(result.total);
-    $("words").textContent = result.words;
+    $("net").textContent = money(result.payable);
+    $("words").textContent = result.payableWords;
+    $("roundoff").textContent = result.roundOffPaise ? (result.roundOffPaise > 0 ? "+" : "-") + money(Math.abs(result.roundOff)) : "";
+    $("roundoffRow").hidden = !result.roundOffPaise;
     return result;
   } catch (e) {
     $("net").textContent = "—";
+    $("roundoff").textContent = "";
+    $("roundoffRow").hidden = true;
     $("words").textContent = "Complete valid quantities and rates to calculate the total.";
     return null;
   }
@@ -266,7 +270,7 @@ function syncPrintContent() {
       contractor: value("contractor"), client: value("client"), attention: value("attention"),
       scope: value("scope"), highlights: value("highlights"),
       office: value("office"), contact: value("contact"), terms: value("terms"),
-      total: $("net").textContent, words: $("words").textContent, draft,
+      total: $("net").textContent, roundOff: $("roundoff").textContent, words: $("words").textContent, draft,
       items: [...$("items").rows].map((row) => ({
         description: row.querySelector(".desc").value.trim(),
         unit: row.querySelector(".unit").value.trim(),

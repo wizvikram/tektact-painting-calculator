@@ -130,3 +130,24 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .print-page { break-after: page; break-inside: avoid; }
   .print-page:last-child { break-after: auto; }
 }
+
+
+/* Give quotation item descriptions more room in the editor and customer PDF. */
+@media screen and (min-width: 651px) {
+  .rows { table-layout: fixed; }
+  .rows th:nth-child(1), .rows td.serial { width: 5%; }
+  .rows th:nth-child(2), .rows td:nth-child(2) { width: 47%; }
+  .rows th:nth-child(3), .rows td:nth-child(3) { width: 7%; }
+  .rows th:nth-child(4), .rows td:nth-child(4) { width: 9%; }
+  .rows th:nth-child(5), .rows td:nth-child(5) { width: 13%; }
+  .rows th:nth-child(6), .rows td:nth-child(6) { width: 15%; }
+  .rows th:nth-child(7), .rows td:nth-child(7) { width: 4%; }
+  .rows textarea.desc { width: 100%; min-width: 0; min-height: 110px; }
+}
+
+.print-items th:nth-child(1) { width: 5%; }
+.print-items th:nth-child(2) { width: 50%; }
+.print-items th:nth-child(3) { width: 7%; }
+.print-items th:nth-child(4) { width: 9%; }
+.print-items th:nth-child(5) { width: 13%; }
+.print-items th:nth-child(6) { width: 16%; }

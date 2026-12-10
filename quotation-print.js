@@ -1,6 +1,9 @@
 /* A4 customer layout only. Calculation and editor state remain in their existing files. */
 (function () {
   "use strict";
+  // Load the PDF logo early so it is ready before the print dialog opens.
+  const pdfLogo = new Image();
+  pdfLogo.src = "logo-icon.png";
 
   const element = (tag, className, text) => {
     const node = document.createElement(tag);
@@ -100,7 +103,8 @@
       const parties = element("div", "print-parties");
       parties.append(party("Contractor", data.contractor), party("Client", data.client), party("Kind Attn.", data.attention));
       const logo = element("img", "print-logo");
-      logo.src = document.querySelector(".logo").src;
+      // Customer PDF shows the icon only; the wordmark and tagline are left out.
+      logo.src = "logo-icon.png";
       logo.alt = "TEKTACT logo";
       result.append(parties, logo);
       if (append(result)) return;

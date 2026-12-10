@@ -89,8 +89,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .print-page { position: relative; width: 210mm; height: 297mm; background: white; overflow: visible; }
 .print-body { position: absolute; top: 12mm; left: 14mm; right: 14mm; display: flex; flex-direction: column; gap: 6mm; }
 .print-body > * { flex: 0 0 auto; margin: 0; }
-.print-page.is-balanced .print-body { justify-content: space-between; }
-.print-header { position: relative; padding-right: 32mm; min-height: 38mm; }
+.print-page.is-balanced .print-body { justify-content: flex-start; }
+.print-header { position: relative; padding-right: 32mm; min-height: 31mm; }
 .print-date { margin-bottom: 10mm; }
 .print-logo { position: absolute; right: 0; top: 0; width: 26mm; height: 31mm; object-fit: contain; }
 .print-parties { display: grid; gap: 3mm; }
@@ -145,9 +145,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .rows textarea.desc { width: 100%; min-width: 0; min-height: 110px; }
 }
 
+/* Customer PDF: wider Description; number columns sized for amounts up to lakhs. */
 .print-items th:nth-child(1) { width: 5%; }
-.print-items th:nth-child(2) { width: 50%; }
-.print-items th:nth-child(3) { width: 7%; }
+.print-items th:nth-child(2) { width: 53%; }
+.print-items th:nth-child(3) { width: 6%; }
 .print-items th:nth-child(4) { width: 9%; }
-.print-items th:nth-child(5) { width: 13%; }
+.print-items th:nth-child(5) { width: 11%; }
 .print-items th:nth-child(6) { width: 16%; }
+.print-items th, .print-items td { padding-left: 1mm; padding-right: 1mm; }

@@ -151,3 +151,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .print-items th:nth-child(4) { width: 9%; }
 .print-items th:nth-child(5) { width: 13%; }
 .print-items th:nth-child(6) { width: 16%; }
+
+/* Enforce the wider description column in the separately generated A4 customer PDF. */
+@media print {
+  .print-items { width: 100% !important; table-layout: fixed !important; }
+  .print-items th:nth-child(1), .print-items td:nth-child(1) { width: 5% !important; }
+  .print-items th:nth-child(2), .print-items td:nth-child(2) { width: 50% !important; }
+  .print-items th:nth-child(3), .print-items td:nth-child(3) { width: 7% !important; }
+  .print-items th:nth-child(4), .print-items td:nth-child(4) { width: 9% !important; }
+  .print-items th:nth-child(5), .print-items td:nth-child(5) { width: 13% !important; }
+  .print-items th:nth-child(6), .print-items td:nth-child(6) { width: 16% !important; }
+}
